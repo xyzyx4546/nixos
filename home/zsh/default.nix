@@ -8,7 +8,7 @@
   home.packages = with pkgs; [
     ncdu
     nurl
-    nix-output-monitor
+    rom
     tokei
     tldr
     speedtest-go
