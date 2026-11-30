@@ -131,11 +131,15 @@
         }
       ];
 
-      workspace_rule = [
-        {
-          workspace = "special:browser";
-          on_created_empty = "brave-origin";
-        }
+      on._args = [
+        "workspace.created"
+        (lib.mkLuaInline ''
+          function(ws)
+            if ws.is_empty and ws.addressable_name == "special:browser" then
+              hl.exec_cmd("brave-origin")
+            end
+          end
+        '')
       ];
 
       window_rule = [
