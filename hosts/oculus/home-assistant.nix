@@ -2,11 +2,15 @@
   config,
   domain,
   ...
-}: {
+}: let
+  dbUser = "hass";
+  dbName = "hass";
+in {
   services = {
     home-assistant = {
       enable = true;
       extraComponents = ["matter"];
+      extraPackages = python3Packages: [python3Packages.psycopg2];
       config = {
         default_config = {};
         homeassistant = {
@@ -14,13 +18,27 @@
           unit_system = "metric";
           time_zone = "Europe/Berlin";
         };
+        recorder.db_url = "postgresql://${dbUser}@/${dbName}?host=/run/postgresql";
         "automation ui" = "!include automations.yaml";
         "scene ui" = "!include scenes.yaml";
         "script ui" = "!include scripts.yaml";
       };
     };
 
-    matter-server.enable = true;
+    matterjs-server = {
+      enable = true;
+      extraArgs = ["--vendorid=4939"];
+    };
+
+    postgresql = {
+      ensureDatabases = [dbName];
+      ensureUsers = [
+        {
+          name = dbUser;
+          ensureDBOwnership = true;
+        }
+      ];
+    };
 
     nginx.virtualHosts."home.${domain}" = {
       forceSSL = true;
@@ -32,17 +50,25 @@
     };
   };
 
-  systemd.tmpfiles.rules = [
-    "f ${config.services.home-assistant.configDir}/automations.yaml 0600 hass hass -"
-    "f ${config.services.home-assistant.configDir}/scenes.yaml 0600 hass hass -"
-    "f ${config.services.home-assistant.configDir}/scripts.yaml 0600 hass hass -"
-  ];
+  systemd.services.home-assistant = {
+    after = ["postgresql.service" "matterjs-server.service"];
+    requires = ["postgresql.service"];
+    wants = ["matterjs-server.service"];
+  };
 
-  backup.paths = [
-    "${config.services.home-assistant.configDir}/.storage"
-    "${config.services.home-assistant.configDir}/automations.yaml"
-    "${config.services.home-assistant.configDir}/scenes.yaml"
-    "${config.services.home-assistant.configDir}/scripts.yaml"
-    "${config.services.home-assistant.configDir}/home-assistant_v2.db"
-  ];
+  backup = {
+    paths = [
+      "${config.services.home-assistant.configDir}/.storage"
+      "${config.services.home-assistant.configDir}/automations.yaml"
+      "${config.services.home-assistant.configDir}/scenes.yaml"
+      "${config.services.home-assistant.configDir}/scripts.yaml"
+      "/var/lib/private/matterjs-server"
+    ];
+    exclude = [
+      "/var/lib/private/matterjs-server/ota"
+      "/var/lib/private/matterjs-server/**/matter.lock"
+      "/var/lib/private/matterjs-server/**/matter.pid"
+    ];
+    databases = [dbName];
+  };
 }

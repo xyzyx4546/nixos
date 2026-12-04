@@ -15,6 +15,11 @@
       default = [];
       description = "List of paths to include in local-only backups.";
     };
+    exclude = lib.mkOption {
+      type = with lib.types; listOf str;
+      default = [];
+      description = "List of patterns or paths to exclude from backups.";
+    };
     databases = lib.mkOption {
       type = with lib.types; listOf str;
       default = [];
@@ -49,14 +54,15 @@
           "--keep-monthly 6"
           "--keep-yearly 100"
         ];
+        inherit (config.backup) exclude;
       in {
         "local" = {
-          inherit passwordFile timerConfig pruneOpts;
+          inherit passwordFile timerConfig pruneOpts exclude;
           paths = [config.services.postgresqlBackup.location] ++ config.backup.paths ++ config.backup.localOnlyPaths;
           repository = "/mnt/backup";
         };
         "b2" = {
-          inherit passwordFile timerConfig pruneOpts;
+          inherit passwordFile timerConfig pruneOpts exclude;
           paths = [config.services.postgresqlBackup.location] ++ config.backup.paths;
           # using s3 due to issues with the current restic b2 library
           # https://restic.readthedocs.io/en/stable/030_preparing_a_new_repo.html#backblaze-b2
