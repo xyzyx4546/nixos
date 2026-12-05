@@ -39,7 +39,7 @@
         fullscreen_state = 0;
       }
       {
-        match.class = "negative:(^(brave-.*|xdg-desktop-portal.*|left|vesktop|xfastmanager|steam|org.prismlauncher.PrismLauncher)$)";
+        match.class = "negative:(^(brave-.*|dev.duxlabs.files.chooser|left|vesktop|xfastmanager|steam|org.prismlauncher.PrismLauncher)$)";
         monitor = 0;
       }
     ];

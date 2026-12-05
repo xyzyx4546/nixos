@@ -6,6 +6,7 @@ in {
   imports = [
     inputs.dms.homeModules.default
     inputs.dux-plugin-registry.homeModules.default
+    ./dfiles.nix
     ./headset-battery.nix
     ./layout.nix
     ./plugins.nix

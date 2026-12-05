@@ -22,11 +22,7 @@
 
     mimeApps = {
       enable = true;
-
-      defaultApplications = {
-        "inode/directory" = ["yazi.desktop"];
-        "application/pdf" = ["org.pwmt.zathura-pdf-mupdf.desktop"];
-      };
+      defaultApplications."application/pdf" = ["org.pwmt.zathura-pdf-mupdf.desktop"];
     };
 
     configFile."mimeapps.list".force = true;

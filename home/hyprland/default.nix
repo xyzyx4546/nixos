@@ -155,7 +155,7 @@
           move = ["monitor_w - window_w - 100" "(monitor_h / 2) - (window_h / 2)"];
         }
         {
-          match.class = "^xdg-desktop-portal.*";
+          match.class = "dev.duxlabs.files.chooser";
           float = true;
           center = true;
           size = [960 540];
