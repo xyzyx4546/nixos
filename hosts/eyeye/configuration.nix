@@ -19,6 +19,8 @@
     };
   };
 
+  networking.firewall.allowedUDPPorts = [49707]; # navigraph simlink
+
   services = {
     ratbagd.enable = true;
     hardware.openrgb.enable = true;

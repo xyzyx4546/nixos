@@ -1,5 +1,6 @@
 {
   pkgs,
+  lib,
   config,
   ...
 }: {
@@ -31,6 +32,20 @@
     "autoortho".Service = {
       Type = "simple";
       ExecStart = "${pkgs.callPackage ./autoortho {}}/bin/autoortho -H";
+    };
+
+    "simlink" = {
+      Unit = {
+        Description = "Navigraph Simlink";
+        After = ["graphical-session.target"];
+        PartOf = ["graphical-session.target"];
+      };
+      Service = {
+        ExecStartPre = "${pkgs.coreutils}/bin/sleep 5"; # HACK: ensure tray icon shows up in dms
+        ExecStart = "${lib.getExe (pkgs.callPackage ./simlink {})} --launched-at-login";
+        Restart = "on-failure";
+      };
+      Install.WantedBy = ["graphical-session.target"];
     };
 
     "fms-mover" = {
