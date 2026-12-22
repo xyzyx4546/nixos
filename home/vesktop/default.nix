@@ -45,4 +45,6 @@
     };
     Install.WantedBy = ["graphical-session.target"];
   };
+
+  xdg.configFile."vesktop/settings.json".force = true;
 }
