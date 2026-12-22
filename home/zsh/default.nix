@@ -70,6 +70,17 @@
       };
     };
 
+    btop = {
+      enable = true;
+      settings = {
+        color_theme = "dracula";
+        theme_background = false;
+        vim_keys = true;
+        update_ms = 1000;
+        disk_free_priv = true;
+      };
+    };
+
     eza = {
       enable = true;
       colors = "always";
