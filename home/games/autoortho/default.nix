@@ -1,4 +1,7 @@
-{pkgs ? import <nixpkgs> {}, ...}: let
+{
+  pkgs ? import <nixpkgs> {},
+  ...
+}: let
   python = pkgs.python314;
 in
   python.pkgs.buildPythonApplication {
