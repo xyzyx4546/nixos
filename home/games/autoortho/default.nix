@@ -4,19 +4,19 @@
 }: let
   python = pkgs.python314;
 in
-  python.pkgs.buildPythonApplication {
+  python.pkgs.buildPythonApplication rec {
     pname = "autoortho";
-    version = "2.5.0";
-    format = "pyproject";
+    version = "3.5.0";
+    pyproject = true;
 
     src = pkgs.fetchFromGitHub {
       owner = "ProgrammingDinosaur";
       repo = "autoortho4xplane";
-      tag = "2.5.0";
-      hash = "sha256-qVF3/fjm+a69Fn+TN8HU82Hqy7VB5G/ThjuEDvWUCek=";
+      tag = version;
+      hash = "sha256-O3ZP55wcoGwEEEZkwsW2V6StlOhO567dsZH/tk68pB8=";
     };
 
-    nativeBuildInputs = [
+    build-system = [
       python.pkgs.poetry-core
     ];
 
@@ -24,10 +24,10 @@ in
       libjpeg
     ];
 
-    propagatedBuildInputs = with python.pkgs; [
+    dependencies = with python.pkgs; [
       flask
       flask-socketio
-      (geocoder.overrideAttrs {postPatch = "substituteInPlace geocoder/__init__.py --replace-fail '1.38.2' '1.38.1'";})
+      geocoder
       packaging
       psutil
       mfusepy
@@ -36,17 +36,21 @@ in
       numpy
       locust
       zstandard
+      httpx
+      curl-cffi
     ];
+
+    pythonRelaxDeps = ["curl-cffi"];
 
     patches = [./autoortho.patch];
 
     preBuild = ''
-      make -C autoortho/aopipeline -f Makefile.linux
+      make -C autoortho/aopipeline -f Makefile.linux release-bundle
     '';
 
     postInstall = ''
-      makeWrapper ${pkgs.lib.getExe python.pkgs.python} $out/bin/autoortho \
-        --add-flags "$out/lib/python*/site-packages/autoortho/autoortho.py" \
-        --prefix PYTHONPATH : "$PYTHONPATH"
+      makeWrapper ${pkgs.lib.getExe python} $out/bin/autoortho \
+        --add-flags "-m autoortho" \
+        --prefix PYTHONPATH : "$out/${python.sitePackages}:$PYTHONPATH"
     '';
   }

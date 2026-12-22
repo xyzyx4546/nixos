@@ -14,9 +14,8 @@
       xplane_path = ${config.home.homeDirectory}/.steam/steam/steamapps/common/X-Plane 12
       scenery_path = ${config.home.homeDirectory}/.autoortho-data/scenery
 
-      [autoortho]
-      maptype_override = BI
-      simheaven_compat = True
+      [cache]
+      auto_clean_cache = True
     '';
   };
 
