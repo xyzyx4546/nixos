@@ -3,20 +3,20 @@
 }:
 pkgs.rustPlatform.buildRustPackage rec {
   pname = "xfastmanager";
-  version = "1.2.5";
+  version = "1.3.2";
 
   src = pkgs.fetchFromGitHub {
     owner = "CCA3370";
     repo = "XFast-Manager";
     rev = "v${version}";
-    hash = "sha256-6/b2C5ctjHg+uE9c9vnTxQHGOAETqB9Y45WWyo0N/JY=";
+    hash = "sha256-AH3UbOQlV8+wqidzIVi2k/pSVYBUXayU3o+QBQbVqPQ=";
   };
 
-  cargoHash = "sha256-MHvkJmg+ukZu4OLypnZQyqLR6k9Qf+MivQIAuIbtGWo=";
+  cargoHash = "sha256-PIoc5oNeYmXCiQFX8NrScDuT1HmIKpuFhT3gtTKrHIg=";
 
   npmDeps = pkgs.fetchNpmDeps {
     inherit src;
-    hash = "sha256-E9bgLXEksoqgLy0X/INaeZgIhqLoUCjfzENhyAWjvLo=";
+    hash = "sha256-A7h+FpZFbUyYkuGiSP4nP+7RXPEHRvoZkMmm+tADnuE=";
   };
 
   nativeBuildInputs = with pkgs; [

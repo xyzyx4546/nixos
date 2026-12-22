@@ -45,10 +45,10 @@ index ce18de7..e855c1e 100644
          "width": 700,
          "height": 600,
          "minWidth": 650,
-@@ -33,7 +34,7 @@
-   },
+@@ -35,7 +35,7 @@
    "bundle": {
      "active": true,
+     "publisher": "SimWired Labs",
 -    "createUpdaterArtifacts": true,
 +    "createUpdaterArtifacts": false,
      "targets": ["app", "dmg", "deb", "rpm", "appimage", "msi"],
