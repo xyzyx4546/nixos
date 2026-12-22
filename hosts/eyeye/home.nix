@@ -11,7 +11,6 @@
     ../../home/hyprland
     ../../home/kdeconnect
     ../../home/kitty
-    ../../home/lazytimer
     ../../home/neovim
     ../../home/nextcloud
     ../../home/spotify
