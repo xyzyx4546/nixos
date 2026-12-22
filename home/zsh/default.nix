@@ -16,6 +16,8 @@
     jq
     dnsutils
     zmx
+    fd
+    ripgrep-all
   ];
 
   services.ssh-agent.enable = true;
